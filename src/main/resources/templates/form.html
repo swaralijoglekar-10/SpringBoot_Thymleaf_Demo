@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Add Form View</title>
+</head>
+<body>
+    <div>
+        <main>
+            <h1>Enroll new student</h1>
+            
+            
+<!--            th:object="${newStudent}":-->
+<!--            The th:object attribute binds the form to a model attribute named newStudent.-->
+<!--            This means the form fields (e.g., th:field="*{firstName}") will be mapped to the properties of the newStudent object (e.g., firstName, lastName, etc.).-->
+<!--            When the form is submitted, the data entered in the form fields will populate the newStudent object-->
+            <form th:action="@{/add}" th:object="${newStudent}" method="post">
+            <!-- This ensures that the form submits a POST request to the /add endpoint.-->
+                <p>
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" th:field="*{firstName}" required>
+                </p>
+
+                <p>
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" th:field="*{lastName}" required>
+                </p>
+
+                <p>
+                    <label for="gradeLevel">Grade Level:</label>
+                    <select th:field="*{gradeLevel}" id="gradeLevel" required>
+        <!--         <option value=""> Select Grade </option>-->
+                        
+                     <!-- Iteration to populate select options -->
+                    <option th:each="i : ${#numbers.sequence(9, 12)}" th:value="${i}" th:text="${'Grade ' + i}"></option>
+                    </select>
+                </p>
+                
+                <p>
+                    <button type="submit">Enroll Student</button>
+                    <a th:href="@{/}" style="margin-left: 10px;">[ Cancel ]</a>
+                </p>
+                
+            </form>
+        </main>
+    </div>
+
+</body>
+</html>

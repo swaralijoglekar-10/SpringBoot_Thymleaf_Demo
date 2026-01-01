@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Fragment to allow child pages to set the title -->
+    <title th:fragment="Title">Student Register Tracker</title>
+</head>
+<body>
+<div style="width: 80%; margin: 20px auto;">
+    
+<div>
+    <main>
+        <h1>Student Enrollment List</h1>
+        
+        <p th:if = "${message}">
+            <span th:text="${message}">Success Message Placeholder</span>
+        </p>
+        
+        <!--Link to the form using th:href-->
+        <p><a th:href="@{/add}">[Enroll New Student]</a></p>
+        
+        <table border="1" cellpadding="5">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Grade Level</th>
+                <th>Enrollment Date</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.id}">1</td>
+                <td th:text="${student.firstName} + ' '+${student.lastName}">Name</td>
+                <td th:text="${student.gradeLevel}">Grade level</td>
+                <!-- Date formatting -->
+                <td th:text="${#temporals.format(student.enrollmentDate, 'MMM d, yyyy')}">Date</td>
+                <td>
+                    <span th:if="${student.isActive}">ACTIVE</span>
+                    <span th:unless="${student.isActive}">INACTIVE</span>
+                    <!--In Thymeleaf, an expression evaluated by th:unless will be considered true 
+                    (meaning the element will be rendered) if the condition results in any of the following values: 
+                    null, false (boolean), 0 (number), "false", "off", or "no" (strings)  -->
+                </td>
+            </tr>
+            
+            <tr th:if="${#lists.isEmpty(students)}">
+                <td>No students registered yet</td>
+            </tr>
+            </tbody>
+            
+        </table>
+        
+    </main>
+</div>
+
+</div>
+
+</body>
+</html>
